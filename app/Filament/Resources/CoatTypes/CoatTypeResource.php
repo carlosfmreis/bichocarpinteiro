@@ -24,9 +24,9 @@ class CoatTypeResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'description';
 
-    protected static ?string $modelLabel = 'pêlo';
+    protected static ?string $modelLabel = 'tipo de pêlo';
 
-    protected static ?string $pluralModelLabel = 'Pêlos';
+    protected static ?string $pluralModelLabel = 'tipos de pêlo';
 
     protected static string | UnitEnum | null $navigationGroup = NavigationGroup::Management;
 

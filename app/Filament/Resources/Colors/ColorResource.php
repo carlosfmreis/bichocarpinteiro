@@ -28,7 +28,7 @@ class ColorResource extends Resource
 
     protected static ?string $pluralModelLabel = 'cores';
 
-    protected static string | UnitEnum | null $navigationGroup = NavigationGroup::Management;
+    protected static string | UnitEnum | null $navigationGroup = NavigationGroup::Settings;
 
     public static function form(Schema $schema): Schema
     {

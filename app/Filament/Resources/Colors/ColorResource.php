@@ -20,7 +20,7 @@ class ColorResource extends Resource
 {
     protected static ?string $model = Color::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSwatch;
 
     protected static ?string $recordTitleAttribute = 'description';
 
@@ -29,6 +29,8 @@ class ColorResource extends Resource
     protected static ?string $pluralModelLabel = 'cores';
 
     protected static string | UnitEnum | null $navigationGroup = NavigationGroup::Settings;
+
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {

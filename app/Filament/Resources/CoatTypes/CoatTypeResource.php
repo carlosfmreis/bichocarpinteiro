@@ -20,7 +20,7 @@ class CoatTypeResource extends Resource
 {
     protected static ?string $model = CoatType::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedScissors;
 
     protected static ?string $recordTitleAttribute = 'description';
 
@@ -29,6 +29,8 @@ class CoatTypeResource extends Resource
     protected static ?string $pluralModelLabel = 'tipos de pêlo';
 
     protected static string | UnitEnum | null $navigationGroup = NavigationGroup::Settings;
+
+    protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema
     {

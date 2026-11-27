@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
-use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Facades\Hash;
 
 class UserForm
 {
@@ -23,7 +24,16 @@ class UserForm
                 TextInput::make('password')
                     ->label('Nova palavra-passe')
                     ->password()
-                    ->required()
+                    ->revealable()
+                    ->dehydrateStateUsing(fn(string $state): string => Hash::make($state))
+                    ->dehydrated(fn(?string $state): bool => filled($state))
+                    ->columnSpanFull(),
+                CheckboxList::make('permissions')
+                    ->label('Permissões')
+                    ->relationship(titleAttribute: 'name')
+                    ->columns(3)
+                    ->searchable()
+                    ->bulkToggleable()
                     ->columnSpanFull(),
             ]);
     }

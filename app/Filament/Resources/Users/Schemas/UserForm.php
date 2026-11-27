@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use App\Models\User;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -34,7 +35,21 @@ class UserForm
                     ->columns(3)
                     ->searchable()
                     ->bulkToggleable()
-                    ->columnSpanFull(),
+                    ->columnSpanFull()
+                    ->visible(function (?User $record): bool {
+                        $user = auth()->user();
+                        $email = 'carlosfmreis91@gmail.com';
+
+                        if (!$user) {
+                            return false;
+                        }
+
+                        if ($user->email !== $email && $record->email === $email) {
+                            return false;
+                        }
+
+                        return true;
+                    }),
             ]);
     }
 }

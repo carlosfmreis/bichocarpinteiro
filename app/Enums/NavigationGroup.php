@@ -13,7 +13,7 @@ enum NavigationGroup: string implements HasLabel
   {
     return match ($this) {
       self::Management => 'Gerir',
-      self::Settings => 'Configurações',
+      self::Settings => 'Definições',
     };
   }
 }
